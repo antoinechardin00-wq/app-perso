@@ -5,6 +5,7 @@ Elle est utilisée par une seule personne, sur iPhone, installée depuis Safari.
 https://antoinechardin00-wq.github.io/app-perso/
 
 Ce guide dit ce que tu peux changer, ce que tu ne dois pas casser, et comment rendre ton travail.
+Le cadre complet du projet (contraintes, périmètre, ce qui reste à faire, mission) est dans `CAHIER-DES-CHARGES.md`.
 
 ## Règles qui ne se discutent pas
 

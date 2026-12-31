@@ -30,4 +30,4 @@ python3 tests/parcours.py             # parcours complet dans Chrome (demande Pl
 
 ## Reprendre l'interface ou ajouter des images
 
-Voir `GUIDE-IA.md` : ce qui peut changer, ce qui ne doit pas casser, et le format des images d'exercices.
+Voir `CAHIER-DES-CHARGES.md` pour le cadre du projet, puis `GUIDE-IA.md` : ce qui peut changer, ce qui ne doit pas casser, et le format des images d'exercices.
