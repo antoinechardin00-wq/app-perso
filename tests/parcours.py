@@ -92,6 +92,7 @@ async def main():
             await pg.clock.set_fixed_time("2027-01-11T18:30:00")
             await pg.goto(URL + "#aujourdhui"); await pg.reload(); await pg.wait_for_selector("h1")
             await pg.click('[data-a="demarrer"][data-id="A"]')
+            t = await pg.inner_text("main"); assert "Échauffement d'abord" in t and "Corde à sauter" in t
             await pg.screenshot(path="tests/saisie.png", full_page=True)
             await pg.click('[data-a="abandonner"]'); await pg.click('[data-a="abandonner"]')
             assert "abandonnée" in await pg.inner_text("main")

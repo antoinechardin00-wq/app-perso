@@ -1,5 +1,5 @@
 // Écrans de l'application. Les règles sont dans regles.js, les données du programme dans programme.js.
-import { SEANCES, SIMPLES, SEMAINE, PHASES, NB_SEMAINES, DEBUT, VERSION_PROGRAMME, TOUS_EXERCICES, REPAS, PETITS_DEJ, DINERS, SHAKERS, MOMENT_SHAKER, VERRES_EAU, CAFES, TASSE_THE,
+import { SEANCES, SIMPLES, SEMAINE, PHASES, NB_SEMAINES, DEBUT, VERSION_PROGRAMME, TOUS_EXERCICES, REPAS, PETITS_DEJ, DINERS, SHAKERS, MOMENT_SHAKER, ECHAUFFEMENT, CARDIO_OPTION, VERRES_EAU, CAFES, TASSE_THE,
   iso, ajouterJours, indexJour, lundiDe, dateCourte, infoSemaine, fourchette } from './programme.js';
 import { charger, sauver, etatInitial, normaliser, modeStockage, STRUCTURE } from './store.js';
 import { alertesDuJour, progressions, dureeSommeil } from './regles.js';
@@ -88,7 +88,7 @@ function vueAujourdhui() {
     const bouton = etat.enCours ? `<a class="btn clair" href="#seance">Reprendre la séance</a>`
       : faite ? `<p class="fait">Séance faite aujourd'hui · ${faite.duree} min</p>`
       : `<button class="btn clair" data-a="demarrer" data-id="${s.id}">Commencer la séance</button>`;
-    carte = `<p class="sur">Séance du jour</p><h2>${esc(s.nom)}</h2><p>Chez toi · ${s.duree} min · ${s.exercices.length} exercices${etat.allegements[j] ? ' · allégée' : ''}</p>${bouton}`;
+    carte = `<p class="sur">Séance du jour</p><h2>${esc(s.nom)}</h2><p>Chez toi · ${s.duree} min · ${s.exercices.length} exercices${etat.allegements[j] ? ' · allégée' : ''}</p><small>Échauffement de ${ECHAUFFEMENT.duree} min au début.${CARDIO_OPTION.seances.includes(s.id) ? ` ${CARDIO_OPTION.texte}` : ''}</small>${bouton}`;
   } else if (plan.type === 'souple') {
     carte = `<p class="sur">Séance du jour</p><h2>Souplesse</h2><p>${esc(plan.detail)}</p><button class="btn clair" data-a="ouvrir-simple" data-id="souplesse">Voir la séance</button>`;
   } else {
@@ -180,6 +180,7 @@ function vueSaisie() {
     <input type="number" inputmode="numeric" min="0" max="10" aria-label="Répétitions en réserve, série ${i + 1}" data-f="serie" data-i="${i}" data-k="rir" value="${esc(s.rir)}">
     <button class="btn petit ${s.fait ? '' : 'contour'}" data-a="serie" data-i="${i}" aria-pressed="${s.fait}">${s.fait ? 'Fait' : 'Valider'}</button></div>`).join('');
   return `<header><p class="sur">Séance ${c.seance}${c.allegee ? ' · allégée' : ''} · exercice ${c.i + 1} sur ${def.exercices.length}</p><h1 class="moyen">${esc(e.nom)}</h1></header>
+  ${c.i === 0 && !faites ? `<details class="carte" open><summary><b>Échauffement d'abord</b><small>${ECHAUFFEMENT.duree} min</small></summary><ol class="points">${ECHAUFFEMENT.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></details>` : ''}
   ${media(e.id, e.nom) || '<div class="media">Emplacement de ton animation</div>'}
   <p>${esc(e.consigne)}</p><p class="petit-texte">Sert à : ${esc(e.sert)}${e.cote ? ' · par côté' : ''}</p>
   <section class="carte"><div class="entete"><b>Prévu : ${x.series.length} × ${fourchette(e)}${charge !== undefined ? ` à ${fr(charge)} kg` : ''}</b><span class="mono">${faites} sur ${x.series.length}</span></div>

@@ -80,7 +80,7 @@ export const SEMAINE = [
   { court: 'Mer', jour: 'Mercredi', type: 'renfo', seance: 'C', quoi: 'Séance C · Jambes', detail: 'Chez toi · 50 min, puis cou 8 min' },
   { court: 'Jeu', jour: 'Jeudi', type: 'club', quoi: 'Boxe thaï ou boxe anglaise', detail: 'Club · vu avec ton coach' },
   { court: 'Ven', jour: 'Vendredi', type: 'renfo', seance: 'B', quoi: 'Séance B · Figures et abdos', detail: 'Chez toi · 55 min' },
-  { court: 'Sam', jour: 'Samedi', type: 'club', quoi: 'Course, puis JJB', detail: 'Course à 8 h 30 · club à 12 h 15' },
+  { court: 'Sam', jour: 'Samedi', type: 'club', quoi: 'Course, puis JJB', detail: 'Course à 8 h 30 : 35 à 40 min faciles, fractionné une semaine sur deux · club à 12 h 15' },
   { court: 'Dim', jour: 'Dimanche', type: 'souple', simple: 'souplesse', quoi: 'Souplesse', detail: 'Chez toi · 20 min · natation en option' },
 ];
 
@@ -152,5 +152,8 @@ export const CAFES = { expresso: { id: 'expresso', nom: 'Expresso', ml: 50 }, al
 export const TASSE_THE = 200;
 
 /** Tous les exercices saisissables, à plat. */
+// Échauffement unique avant chaque séance de renfo, et cardio en option après les séances du haut du corps (jamais après les jambes).
+export const ECHAUFFEMENT = { duree: 5, points: ['Corde à sauter · 2 min', '15 écartés à l\'élastique', 'Cercles de hanches', '2 séries légères du premier exercice'] };
+export const CARDIO_OPTION = { seances: ['A', 'B'], texte: 'En option après la séance : 8 × 30 s de corde à sauter, 30 s de repos entre chaque.' };
 export const TOUS_EXERCICES = Object.values(SEANCES).flatMap((s) => s.exercices.map((e) => ({ ...e, seance: s.id })));
 export const fourchette = (e) => (e.min === e.max ? `${e.min}` : `${e.min}–${e.max}`) + (e.unite === 's' ? ' s' : '');
