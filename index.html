@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Application perso</title>
+<meta name="claude:search" content="Carnet d'entraînement personnel en version d'essai : séance du jour avec saisie des séries et minuteur de repos, point quotidien, planning de 12 semaines, bilan hebdomadaire à copier, réglages et sauvegarde. Les données restent dans le navigateur. Application à cinq onglets, thème clair et sombre.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="App perso">
+<meta name="theme-color" content="#0C3B36">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="vue"><p>Chargement…</p></main>
+<nav aria-label="Écrans"><div>
+  <a href="#aujourdhui" data-vue="aujourdhui">Aujourd'hui</a>
+  <a href="#seance" data-vue="seance">Séance</a>
+  <a href="#planning" data-vue="planning">Planning</a>
+  <a href="#bilan" data-vue="bilan">Bilan</a>
+  <a href="#reglages" data-vue="reglages">Réglages</a>
+</div></nav>
+<script type="module" src="js/app.js"></script>
+<script>
+// Hors connexion : seulement sur le site installé (ou sur le port de test local).
+if ('serviceWorker' in navigator && (location.hostname.endsWith('.github.io') || location.port === '8766')) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Application perso",
+  "short_name": "App perso",
+  "description": "Carnet d'entraînement personnel. Les données restent sur l'appareil.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F6F3",
+  "theme_color": "#0C3B36",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
